@@ -231,8 +231,18 @@
         }
 
         .card-icon {
-            font-size: 2.5rem;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             margin-bottom: 1.5rem;
+            color: white;
+            font-size: 2rem;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
         }
 
         .card h3 {
@@ -369,17 +379,17 @@
         
         <div class="content-grid">
             <div class="card">
-                <div class="card-icon">??</div>
+                <div class="card-icon">S</div>
                 <h3 id="card1-title">Software-Defined Systems</h3>
                 <p id="card1-desc">We design industrial software platforms that control SMT equipment with micron-level precision.</p>
             </div>
             <div class="card">
-                <div class="card-icon">??</div>
+                <div class="card-icon">P</div>
                 <h3 id="card2-title">OEM & Factory Partners</h3>
                 <p id="card2-desc">We work with equipment manufacturers and production facilities worldwide.</p>
             </div>
             <div class="card">
-                <div class="card-icon">??</div>
+                <div class="card-icon">T</div>
                 <h3 id="card3-title">Technology Licensing</h3>
                 <p id="card3-desc">We provide white-label control systems and software platforms for integration.</p>
             </div>
@@ -393,32 +403,32 @@
             
             <div class="content-grid">
                 <div class="card">
-                    <div class="card-icon">??</div>
+                    <div class="card-icon">M</div>
                     <h3 id="cap1-title">Motion Control</h3>
                     <p id="cap1-desc">Micron-precision control algorithms with real-time performance and multi-axis coordination.</p>
                 </div>
                 <div class="card">
-                    <div class="card-icon">???</div>
+                    <div class="card-icon">V</div>
                     <h3 id="cap2-title">Vision AI</h3>
                     <p id="cap2-desc">Advanced computer vision for alignment, inspection, and sub-pixel positioning.</p>
                 </div>
                 <div class="card">
-                    <div class="card-icon">??</div>
+                    <div class="card-icon">C</div>
                     <h3 id="cap3-title">Calibration Systems</h3>
                     <p id="cap3-desc">Platform calibration, thermal compensation, and performance verification.</p>
                 </div>
                 <div class="card">
-                    <div class="card-icon">??</div>
+                    <div class="card-icon">I</div>
                     <h3 id="cap4-title">Industrial Software</h3>
                     <p id="cap4-desc">Unified interface, production workflow management, and data analytics.</p>
                 </div>
                 <div class="card">
-                    <div class="card-icon">??</div>
+                    <div class="card-icon">A</div>
                     <h3 id="cap5-title">API Integration</h3>
                     <p id="cap5-desc">Developer tools for OEM customization and third-party integration.</p>
                 </div>
                 <div class="card">
-                    <div class="card-icon">??</div>
+                    <div class="card-icon">U</div>
                     <h3 id="cap6-title">Equipment Upgrade</h3>
                     <p id="cap6-desc">Retrofit solutions for existing machines with performance restoration.</p>
                 </div>
@@ -446,7 +456,7 @@
                 <a href="#contact" id="footer-contact">Contact</a>
             </div>
             <div class="copyright">
-                <p id="copyright-text">? 2025 Habisystems. Software-Defined SMT Automation. All rights reserved.</p>
+                <p id="copyright-text">Copyright 2025 Habisystems. Software-Defined SMT Automation. All rights reserved.</p>
             </div>
         </div>
     </footer>
@@ -492,7 +502,7 @@
                 'footer-cap': 'Capabilities',
                 'footer-docs': 'Documentation',
                 'footer-contact': 'Contact',
-                'copyright-text': '? 2025 Habisystems. Software-Defined SMT Automation. All rights reserved.'
+                'copyright-text': 'Copyright 2025 Habisystems. Software-Defined SMT Automation. All rights reserved.'
             },
             zh: {
                 'nav-about': '关于我们',
@@ -533,7 +543,7 @@
                 'footer-cap': '服务内容',
                 'footer-docs': '技术支持',
                 'footer-contact': '联系方式',
-                'copyright-text': '? 2025 Habisystems. 让二手SMT设备性能可预测。保留所有权利。'
+                'copyright-text': 'Copyright 2025 Habisystems. 让二手SMT设备性能可预测。保留所有权利。'
             }
         };
 
@@ -549,14 +559,10 @@
             });
             document.getElementById('lang-' + lang).classList.add('active');
 
-            // 保存语言选择到 localStorage
             localStorage.setItem('preferred-lang', lang);
-            
-            // 更新页面语言属性
             document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
         }
 
-        // 页面加载时检查保存的语言偏好
         window.addEventListener('DOMContentLoaded', () => {
             const savedLang = localStorage.getItem('preferred-lang');
             if (savedLang) {
