@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habisystems - Software-Defined SMT Automation</title>
+    <meta name="description" content="Industrial software systems for SMT manufacturing. Motion control, vision AI, and calibration technology.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-menu a:hover {
+            opacity: 0.8;
+        }
+
+        .lang-switch {
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.2);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+        }
+
+        .lang-switch button {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .lang-switch button.active {
+            background: white;
+            color: #1e3a8a;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 8rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(139, 92, 246, 0.15) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .hero-tagline {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #60a5fa;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1.1rem 2.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #1e3a8a;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #1e3a8a;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #64748b;
+            margin-bottom: 5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.15);
+            transform: translateY(-8px);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: #1e293b;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: #64748b;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .section-alt {
+            background: linear-gradient(135deg, #f8fafc 0%, #e5e7eb 50%, #f8fafc 100%);
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            text-align: center;
+            padding: 6rem 2rem;
+        }
+
+        .cta-section h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        footer {
+            background: #0f172a;
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            color: #64748b;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .nav-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .nav-menu {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">Habisystems</div>
+            <div class="nav-right">
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="#about" id="nav-about">About</a></li>
+                        <li><a href="#capabilities" id="nav-capabilities">Capabilities</a></li>
+                        <li><a href="#contact" id="nav-contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="lang-switch">
+                    <button onclick="switchLang('en')" class="lang-btn active" id="lang-en">EN</button>
+                    <button onclick="switchLang('zh')" class="lang-btn" id="lang-zh">中文</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-tagline" id="hero-tagline">SOFTWARE-DEFINED SMT AUTOMATION</div>
+            <h1 id="hero-title">Industrial Software Systems for SMT Manufacturing</h1>
+            <p class="hero-subtitle" id="hero-subtitle">We provide control systems, vision algorithms, and calibration software that enable manufacturers to build predictable, high-precision SMT equipment.</p>
+            <div class="cta-buttons">
+                <a href="#capabilities" class="btn btn-primary" id="btn-explore">Explore Solutions</a>
+                <a href="#contact" class="btn btn-secondary" id="btn-contact-hero">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="container">
+        <h2 class="section-title" id="section-about-title">Who We Are</h2>
+        <p class="section-subtitle" id="section-about-subtitle">A software systems company specializing in motion control, vision AI, and industrial automation for the SMT industry.</p>
+        
+        <div class="content-grid">
+            <div class="card">
+                <div class="card-icon">??</div>
+                <h3 id="card1-title">Software-Defined Systems</h3>
+                <p id="card1-desc">We design industrial software platforms that control SMT equipment with micron-level precision.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">??</div>
+                <h3 id="card2-title">OEM & Factory Partners</h3>
+                <p id="card2-desc">We work with equipment manufacturers and production facilities worldwide.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">??</div>
+                <h3 id="card3-title">Technology Licensing</h3>
+                <p id="card3-desc">We provide white-label control systems and software platforms for integration.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="capabilities" class="section-alt">
+        <div class="container">
+            <h2 class="section-title" id="section-cap-title">Core Capabilities</h2>
+            <p class="section-subtitle" id="section-cap-subtitle">Complete industrial software ecosystem for precision SMT automation</p>
+            
+            <div class="content-grid">
+                <div class="card">
+                    <div class="card-icon">??</div>
+                    <h3 id="cap1-title">Motion Control</h3>
+                    <p id="cap1-desc">Micron-precision control algorithms with real-time performance and multi-axis coordination.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">???</div>
+                    <h3 id="cap2-title">Vision AI</h3>
+                    <p id="cap2-desc">Advanced computer vision for alignment, inspection, and sub-pixel positioning.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">??</div>
+                    <h3 id="cap3-title">Calibration Systems</h3>
+                    <p id="cap3-desc">Platform calibration, thermal compensation, and performance verification.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">??</div>
+                    <h3 id="cap4-title">Industrial Software</h3>
+                    <p id="cap4-desc">Unified interface, production workflow management, and data analytics.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">??</div>
+                    <h3 id="cap5-title">API Integration</h3>
+                    <p id="cap5-desc">Developer tools for OEM customization and third-party integration.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">??</div>
+                    <h3 id="cap6-title">Equipment Upgrade</h3>
+                    <p id="cap6-desc">Retrofit solutions for existing machines with performance restoration.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="cta-section">
+        <div class="container">
+            <h2 id="cta-title">Ready to Partner?</h2>
+            <p id="cta-subtitle">Let's discuss how our technology can enable your business goals</p>
+            <div class="cta-buttons">
+                <a href="mailto:partners@habisystems.com" class="btn btn-primary" id="btn-email">Contact Us</a>
+                <a href="#" class="btn btn-secondary" id="btn-docs">Technical Docs</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#about" id="footer-about">About</a>
+                <a href="#capabilities" id="footer-cap">Capabilities</a>
+                <a href="#" id="footer-docs">Documentation</a>
+                <a href="#contact" id="footer-contact">Contact</a>
+            </div>
+            <div class="copyright">
+                <p id="copyright-text">? 2025 Habisystems. Software-Defined SMT Automation. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const translations = {
+            en: {
+                'nav-about': 'About',
+                'nav-capabilities': 'Capabilities',
+                'nav-contact': 'Contact',
+                'hero-tagline': 'SOFTWARE-DEFINED SMT AUTOMATION',
+                'hero-title': 'Industrial Software Systems for SMT Manufacturing',
+                'hero-subtitle': 'We provide control systems, vision algorithms, and calibration software that enable manufacturers to build predictable, high-precision SMT equipment.',
+                'btn-explore': 'Explore Solutions',
+                'btn-contact-hero': 'Contact Us',
+                'section-about-title': 'Who We Are',
+                'section-about-subtitle': 'A software systems company specializing in motion control, vision AI, and industrial automation for the SMT industry.',
+                'card1-title': 'Software-Defined Systems',
+                'card1-desc': 'We design industrial software platforms that control SMT equipment with micron-level precision.',
+                'card2-title': 'OEM & Factory Partners',
+                'card2-desc': 'We work with equipment manufacturers and production facilities worldwide.',
+                'card3-title': 'Technology Licensing',
+                'card3-desc': 'We provide white-label control systems and software platforms for integration.',
+                'section-cap-title': 'Core Capabilities',
+                'section-cap-subtitle': 'Complete industrial software ecosystem for precision SMT automation',
+                'cap1-title': 'Motion Control',
+                'cap1-desc': 'Micron-precision control algorithms with real-time performance and multi-axis coordination.',
+                'cap2-title': 'Vision AI',
+                'cap2-desc': 'Advanced computer vision for alignment, inspection, and sub-pixel positioning.',
+                'cap3-title': 'Calibration Systems',
+                'cap3-desc': 'Platform calibration, thermal compensation, and performance verification.',
+                'cap4-title': 'Industrial Software',
+                'cap4-desc': 'Unified interface, production workflow management, and data analytics.',
+                'cap5-title': 'API Integration',
+                'cap5-desc': 'Developer tools for OEM customization and third-party integration.',
+                'cap6-title': 'Equipment Upgrade',
+                'cap6-desc': 'Retrofit solutions for existing machines with performance restoration.',
+                'cta-title': 'Ready to Partner?',
+                'cta-subtitle': "Let's discuss how our technology can enable your business goals",
+                'btn-email': 'Contact Us',
+                'btn-docs': 'Technical Docs',
+                'footer-about': 'About',
+                'footer-cap': 'Capabilities',
+                'footer-docs': 'Documentation',
+                'footer-contact': 'Contact',
+                'copyright-text': '? 2025 Habisystems. Software-Defined SMT Automation. All rights reserved.'
+            },
+            zh: {
+                'nav-about': '关于我们',
+                'nav-capabilities': '核心能力',
+                'nav-contact': '联系我们',
+                'hero-tagline': '不是所有二手 SMT 设备，都适合再次进入产线',
+                'hero-title': '让二手设备性能重新可预测',
+                'hero-subtitle': '我们通过软件、标定与控制系统升级，让设备性能重新"可预测、可交付"。',
+                'btn-explore': '了解升级方案',
+                'btn-contact-hero': '预约评估',
+                'section-about-title': '二手设备的真正问题',
+                'section-about-subtitle': '大多数二手设备的问题，不在于"还能不能动"，而在于"性能是否还能被预测"。',
+                'card1-title': '性能不稳定',
+                'card1-desc': '机械磨损、传感器老化、控制系统陈旧，导致设备表现差异巨大，无法保证产品质量。',
+                'card2-title': '精度不可控',
+                'card2-desc': '原厂标称精度早已失准，缺乏系统性校准和补偿，实际精度无法保证。',
+                'card3-title': '没人敢给承诺',
+                'card3-desc': '传统二手设备销售只能"看货议价"，无法提供性能保证，买卖双方都承担风险。',
+                'section-cap-title': '我们提供的完整服务',
+                'section-cap-subtitle': '从评估到交付，让每台设备的性能都清晰可见、可量化、可保证',
+                'cap1-title': '技术评估',
+                'cap1-desc': '全面的设备状态检测与性能测试，生成详细评估报告。',
+                'cap2-title': '精度分级',
+                'cap2-desc': '基于测试数据的客观性能分级，明确性能保证范围。',
+                'cap3-title': '软件升级',
+                'cap3-desc': '安装现代控制系统，部署视觉识别算法，集成自动标定功能。',
+                'cap4-title': '交付验证',
+                'cap4-desc': '严格的性能验收与文档交付，提供测试数据报告和性能保证承诺。',
+                'cap5-title': '可出售',
+                'cap5-desc': '明确的性能参数和质量保证，买家放心购买，卖家建立信誉。',
+                'cap6-title': '可租赁',
+                'cap6-desc': '稳定的性能表现支持长期租赁模式，为工厂提供灵活的产能调整方案。',
+                'cta-title': '让您的二手设备重获新生',
+                'cta-subtitle': '无论是出售、租赁还是自用，我们都能帮助您实现设备价值最大化',
+                'btn-email': '预约设备评估',
+                'btn-docs': '电话咨询',
+                'footer-about': '关于我们',
+                'footer-cap': '服务内容',
+                'footer-docs': '技术支持',
+                'footer-contact': '联系方式',
+                'copyright-text': '? 2025 Habisystems. 让二手SMT设备性能可预测。保留所有权利。'
+            }
+        };
+
+        function switchLang(lang) {
+            document.querySelectorAll('[id]').forEach(el => {
+                if (translations[lang][el.id]) {
+                    el.textContent = translations[lang][el.id];
+                }
+            });
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById('lang-' + lang).classList.add('active');
+
+            // 保存语言选择到 localStorage
+            localStorage.setItem('preferred-lang', lang);
+            
+            // 更新页面语言属性
+            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        }
+
+        // 页面加载时检查保存的语言偏好
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('preferred-lang');
+            if (savedLang) {
+                switchLang(savedLang);
+            }
+        });
+    </script>
+</body>
+</html>
